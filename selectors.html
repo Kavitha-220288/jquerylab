@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Selectors Lab</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+}
+
+button{
+padding:10px;
+margin:5px;
+}
+
+.box{
+padding:10px;
+border:1px solid black;
+margin:5px;
+}
+
+.highlight{
+background-color:yellow;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// BASIC SELECTORS
+$("#basicBtn").click(function(){
+
+$("p").css("color","blue"); // element
+$("#para1").css("background","lightgreen"); // id
+$(".box").css("border","2px solid red"); // class
+$("h3,p").css("font-weight","bold"); // multiple elements
+
+});
+
+// HIERARCHY SELECTORS
+$("#hierarchyBtn").click(function(){
+
+$("div p").css("background","lightyellow"); // parent child
+$("ul > li").css("color","green"); // parent > child
+$("#first + p").css("background","pink"); // next element
+$("#first ~ p").css("border","2px dashed blue"); // siblings
+
+});
+
+// FILTER SELECTORS
+$("#filterBtn").click(function(){
+
+$("li:first").css("background","orange");
+$("li:last").css("background","cyan");
+$("li:eq(2)").css("font-weight","bold");
+$("li:even").css("color","purple");
+$("li:odd").css("color","red");
+$("li:not(.special)").css("border","1px solid black");
+
+});
+
+// ATTRIBUTE SELECTORS
+$("#attributeBtn").click(function(){
+
+$("[type]").css("background","#f0f0f0");
+$("[type=text]").css("border","2px solid blue");
+$("[name^=user]").css("background","lightgreen");
+$("[name$=name]").css("border","2px solid red");
+$("[name*=mail]").css("background","yellow");
+
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h1>jQuery Selectors Example</h1>
+
+<h2>Basic Selectors</h2>
+
+<p id="para1">Paragraph with ID</p>
+<p>Normal Paragraph</p>
+
+<div class="box">Div with class box</div>
+
+<button id="basicBtn">Run Basic Selectors</button>
+
+<hr>
+
+<h2>Hierarchy Selectors</h2>
+
+<div>
+<p>Paragraph inside div</p>
+</div>
+
+<p id="first">First paragraph</p>
+<p>Next paragraph</p>
+<p>Another sibling paragraph</p>
+
+<ul>
+<li>Item 1</li>
+<li>Item 2</li>
+<li class="special">Item 3</li>
+<li>Item 4</li>
+</ul>
+
+<button id="hierarchyBtn">Run Hierarchy Selectors</button>
+
+<hr>
+
+<h2>Filter Selectors</h2>
+
+<ul>
+<li>Apple</li>
+<li>Banana</li>
+<li>Orange</li>
+<li>Mango</li>
+<li>Grapes</li>
+</ul>
+
+<button id="filterBtn">Run Filter Selectors</button>
+
+<hr>
+
+<h2>Attribute Selectors</h2>
+
+<input type="text" name="username" placeholder="Username"><br><br>
+<input type="text" name="fullname" placeholder="Full Name"><br><br>
+<input type="email" name="usermail" placeholder="Email"><br><br>
+
+<button id="attributeBtn">Run Attribute Selectors</button>
+
+</body>
+</html>

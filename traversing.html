@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>jQuery DOM Traversing</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+body{
+font-family:Arial;
+background:#1e1e1e;
+color:white;
+text-align:center;
+}
+
+.family{
+background:#2b2b2b;
+padding:20px;
+width:450px;
+margin:auto;
+border-radius:8px;
+}
+
+.member{
+background:#3a3a3a;
+padding:10px;
+margin:6px;
+border-radius:6px;
+}
+
+button{
+margin:4px;
+padding:8px 12px;
+border:none;
+background:#00c8ff;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0099cc;
+}
+
+.parentColor{
+background:#ff9800;
+color:black;
+}
+
+.childColor{
+background:#4caf50;
+}
+
+.highlight{
+background:#9c27b0;
+}
+
+</style>
+
+<script>
+
+$(document).ready(function(){
+
+function reset(){
+$(".member").removeClass("parentColor childColor highlight");
+}
+
+/* -------- Parent Traversal -------- */
+
+$("#parentBtn").click(function(){
+reset();
+$("#son").parent().prevAll(".parent").addClass("parentColor");
+});
+
+$("#parentsBtn").click(function(){
+reset();
+$("#son").parents(".family").find(".parent").addClass("parentColor");
+});
+
+$("#parentsUntilBtn").click(function(){
+reset();
+$("#son").parentsUntil("body").addClass("highlight");
+});
+
+/* -------- Children Traversal -------- */
+
+$("#childrenBtn").click(function(){
+reset();
+$("#childrenBox").children().addClass("childColor");
+});
+
+$("#findBtn").click(function(){
+reset();
+$(".family").find(".child").addClass("childColor");
+});
+
+/* -------- Sibling Traversal -------- */
+
+$("#siblingsBtn").click(function(){
+reset();
+$("#son").siblings().addClass("childColor");
+});
+
+$("#nextBtn").click(function(){
+reset();
+$("#son").next().addClass("highlight");
+});
+
+$("#nextAllBtn").click(function(){
+reset();
+$("#son").nextAll().addClass("highlight");
+});
+
+$("#nextUntilBtn").click(function(){
+reset();
+$("#son").nextUntil("#brother").addClass("highlight");
+});
+
+$("#prevBtn").click(function(){
+reset();
+$("#brother").prev().addClass("highlight");
+});
+
+$("#prevAllBtn").click(function(){
+reset();
+$("#brother").prevAll().addClass("highlight");
+});
+
+$("#prevUntilBtn").click(function(){
+reset();
+$("#brother").prevUntil("#son").addClass("highlight");
+});
+
+/* -------- Filtering -------- */
+
+$("#firstBtn").click(function(){
+reset();
+$(".member").first().addClass("parentColor");
+});
+
+$("#lastBtn").click(function(){
+reset();
+$(".member").last().addClass("parentColor");
+});
+
+$("#eqBtn").click(function(){
+reset();
+$(".member").eq(2).addClass("highlight");
+});
+
+$("#filterBtn").click(function(){
+reset();
+$(".member").filter(".child").addClass("childColor");
+});
+
+$("#notBtn").click(function(){
+reset();
+$(".member").not(".child").addClass("highlight");
+});
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+<h2>Family DOM Traversing Example</h2>
+
+<div class="family">
+
+<div class="member parent">Father</div>
+<div class="member parent">Mother</div>
+
+<div id="childrenBox">
+
+<div class="member child" id="son">Son</div>
+<div class="member child">Daughter</div>
+<div class="member child" id="brother">Brother</div>
+
+</div>
+
+</div>
+
+<br>
+
+<h3>Parent Traversal</h3>
+
+<button id="parentBtn">parent()</button>
+<button id="parentsBtn">parents()</button>
+<button id="parentsUntilBtn">parentsUntil()</button>
+
+<h3>Children Traversal</h3>
+
+<button id="childrenBtn">children()</button>
+<button id="findBtn">find()</button>
+
+<h3>Sibling Traversal</h3>
+
+<button id="siblingsBtn">siblings()</button>
+<button id="nextBtn">next()</button>
+<button id="nextAllBtn">nextAll()</button>
+<button id="nextUntilBtn">nextUntil()</button>
+<button id="prevBtn">prev()</button>
+<button id="prevAllBtn">prevAll()</button>
+<button id="prevUntilBtn">prevUntil()</button>
+
+<h3>Filtering Methods</h3>
+
+<button id="firstBtn">first()</button>
+<button id="lastBtn">last()</button>
+<button id="eqBtn">eq()</button>
+<button id="filterBtn">filter()</button>
+<button id="notBtn">not()</button>
+
+</body>
+</html>

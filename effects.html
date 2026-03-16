@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Effects Demonstration</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial;
+text-align: center;
+color: white;
+margin: 0;
+padding: 20px;
+
+/* Linear Gradient Background */
+
+background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+}
+
+.section{
+margin-top: 30px;
+}
+
+.box{
+width: 120px;
+height: 120px;
+background: #4CAF50;
+margin: 30px auto;
+border-radius: 10px;
+position: relative;
+}
+
+.panel{
+width: 300px;
+margin: 20px auto;
+padding: 15px;
+background: rgba(255,255,255,0.2);
+border-radius: 10px;
+display: none;
+}
+
+button{
+padding: 8px 14px;
+margin: 6px;
+border: none;
+background: #ff9800;
+color: white;
+border-radius: 6px;
+cursor: pointer;
+}
+
+button:hover{
+background: #e68900;
+}
+
+</style>
+
+<script>
+
+$(document).ready(function(){
+
+// BASIC EFFECTS
+
+$("#showBtn").click(function(){
+$(".box").show();
+});
+
+$("#hideBtn").click(function(){
+$(".box").hide();
+});
+
+$("#toggleBtn").click(function(){
+$(".box").toggle();
+});
+
+
+// FADE EFFECTS
+
+$("#fadeInBtn").click(function(){
+$(".box").fadeIn(1000);
+});
+
+$("#fadeOutBtn").click(function(){
+$(".box").fadeOut(1000);
+});
+
+$("#fadeToggleBtn").click(function(){
+$(".box").fadeToggle(1000);
+});
+
+$("#fadeToBtn").click(function(){
+$(".box").fadeTo(1000,0.3);
+});
+
+
+// SLIDING EFFECTS
+
+$("#slideDownBtn").click(function(){
+$("#panel").slideDown(1000);
+});
+
+$("#slideUpBtn").click(function(){
+$("#panel").slideUp(1000);
+});
+
+$("#slideToggleBtn").click(function(){
+$("#panel").slideToggle(1000);
+});
+
+
+// CUSTOM ANIMATION
+
+$("#animateBtn").click(function(){
+$(".box").animate({
+left:"200px",
+opacity:0.5,
+height:"160px",
+width:"160px"
+},1000);
+});
+
+$("#resetBtn").click(function(){
+$(".box").animate({
+left:"0px",
+opacity:1,
+height:"120px",
+width:"120px"
+},600);
+});
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+<h2>jQuery Effects Demonstration</h2>
+
+<div class="box"></div>
+
+
+<div class="section">
+
+<h3>Basic Effects</h3>
+
+<button id="showBtn">show()</button>
+<button id="hideBtn">hide()</button>
+<button id="toggleBtn">toggle()</button>
+
+</div>
+
+
+<div class="section">
+
+<h3>Fade Effects</h3>
+
+<button id="fadeInBtn">fadeIn()</button>
+<button id="fadeOutBtn">fadeOut()</button>
+<button id="fadeToggleBtn">fadeToggle()</button>
+<button id="fadeToBtn">fadeTo()</button>
+
+</div>
+
+
+<div class="section">
+
+<h3>Sliding Effects</h3>
+
+<button id="slideDownBtn">slideDown()</button>
+<button id="slideUpBtn">slideUp()</button>
+<button id="slideToggleBtn">slideToggle()</button>
+
+<div id="panel" class="panel">
+This panel demonstrates sliding effects using jQuery.
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h3>Custom Animation</h3>
+
+<button id="animateBtn">animate()</button>
+<button id="resetBtn">Reset</button>
+
+</div>
+
+</body>
+</html>

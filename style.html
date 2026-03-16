@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Style Manipulation</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+}
+
+#textBox{
+padding:15px;
+border:2px solid black;
+width:300px;
+margin-top:10px;
+}
+
+/* highlight class */
+.highlight{
+background-color:yellow;
+color:black;
+font-weight:bold;
+}
+
+/* dark theme */
+.darkTheme{
+background-color:black;
+color:white;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// css() → change color
+$("#colorBtn").click(function(){
+$("#textBox").css("color","blue");
+});
+
+// addClass() → add highlight style
+$("#addClassBtn").click(function(){
+$("#textBox").addClass("highlight");
+});
+
+// removeClass() → remove highlight
+$("#removeClassBtn").click(function(){
+$("#textBox").removeClass("highlight");
+});
+
+// toggleClass() → toggle dark theme
+$("#toggleBtn").click(function(){
+$("#textBox").toggleClass("darkTheme");
+});
+
+// hasClass() → check if class exists
+$("#checkBtn").click(function(){
+
+if($("#textBox").hasClass("highlight")){
+alert("Highlight class is applied");
+}
+else{
+alert("Highlight class is NOT applied");
+}
+
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h1>jQuery Style Manipulation Methods</h1>
+
+<div id="textBox">
+This is a sample text box for style manipulation.
+</div>
+
+<br>
+
+<button id="colorBtn">Change Text Color</button>
+
+<button id="addClassBtn">Add Highlight</button>
+
+<button id="removeClassBtn">Remove Highlight</button>
+
+<button id="toggleBtn">Toggle Dark Theme</button>
+
+<button id="checkBtn">Check Highlight</button>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Attribute Methods</title>
+
+<!-- jQuery CDN -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+}
+
+img{
+margin-top:10px;
+border:2px solid black;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// Change Image
+$("#changeBtn").click(function(){
+$("#myImage").attr(
+"src",
+"https://picsum.photos/300/200"
+);
+});
+
+// Remove Image
+$("#removeBtn").click(function(){
+$("#myImage").removeAttr("src");
+});
+
+// Disable checkbox
+$("#disableBtn").click(function(){
+$("#check").prop("disabled", true);
+});
+
+// Enable checkbox
+$("#enableBtn").click(function(){
+$("#check").prop("disabled", false);
+});
+
+// Get input value
+$("#valueBtn").click(function(){
+var name = $("#nameInput").val();
+alert("Entered Name: " + name);
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h1>jQuery Attribute Methods</h1>
+
+<h2>Change Image Source</h2>
+
+<img id="myImage"
+src="https://picsum.photos/id/237/300/200"
+width="300">
+
+<br><br>
+
+<button id="changeBtn">Change Image</button>
+<button id="removeBtn">Remove Image</button>
+
+<hr>
+
+<h2>Enable / Disable Checkbox</h2>
+
+<input type="checkbox" id="check"> Accept Terms
+
+<br><br>
+
+<button id="disableBtn">Disable Checkbox</button>
+<button id="enableBtn">Enable Checkbox</button>
+
+<hr>
+
+<h2>Retrieve Input Value</h2>
+
+<input type="text" id="nameInput" placeholder="Enter your name">
+
+<button id="valueBtn">Get Value</button>
+
+</body>
+</html>

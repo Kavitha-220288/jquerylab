@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>jQuery Animation Control Methods</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    h1 { text-align: center; color: #333; }
+    .section {
+      background: white; border: 1px solid #ddd;
+      border-radius: 8px; padding: 20px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; color: #555; font-size: 18px; }
+    .box {
+      width: 80px; height: 80px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; color: white; margin-bottom: 12px;
+    }
+    #box1 { background: #3498db; }
+    #box2 { background: #2ecc71; }
+    #box3 { background: #e74c3c; }
+    #box4 { background: #9b59b6; }
+    #box5 { background: #f39c12; }
+    button {
+      padding: 8px 14px; margin: 4px;
+      border: none; border-radius: 5px;
+      cursor: pointer; font-size: 13px; color: white;
+    }
+    .btn-blue   { background: #3498db; }
+    .btn-red    { background: #e74c3c; }
+    .btn-green  { background: #27ae60; }
+    .btn-gray   { background: #7f8c8d; }
+    .btn-orange { background: #e67e22; }
+    .log {
+      margin-top: 10px; padding: 8px 12px;
+      background: #ecf0f1; border-radius: 5px;
+      font-size: 13px; color: #333;
+      font-family: monospace;
+    }
+    .stage {
+      min-height: 90px; background: #fafafa;
+      border: 1px dashed #ccc; border-radius: 6px;
+      padding: 10px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>jQuery Animation Control Methods</h1>
+
+<!-- 1. stop() -->
+<div class="section">
+  <h2>1. .stop()</h2>
+  <p>Stops the currently running animation on the element.</p>
+  <div class="stage">
+    <div class="box" id="box1">Box</div>
+  </div>
+  <button class="btn-blue" onclick="
+    $('#box1').animate({marginLeft:'300px'}, 2000)
+              .animate({marginLeft:'0px'}, 2000);
+    $('#log1').text('▶ Animating: sliding right then back...');
+  ">Animate</button>
+
+  <button class="btn-red" onclick="
+    $('#box1').stop();
+    $('#log1').text('⛔ stop() called — paused in place, queue intact');
+  ">stop()</button>
+
+  <button class="btn-gray" onclick="
+    $('#box1').stop(true);
+    $('#log1').text('⛔ stop(true) — paused + queue cleared');
+  ">stop(true)</button>
+
+  <button class="btn-orange" onclick="
+    $('#box1').stop(true, true);
+    $('#log1').text('⛔ stop(true, true) — jumped to end + queue cleared');
+  ">stop(true, true)</button>
+
+  <div class="log" id="log1">Click "Animate" then try the stop variants.</div>
+</div>
+
+<!-- 2. finish() -->
+<div class="section">
+  <h2>2. .finish()</h2>
+  <p>Stops animations and immediately completes all queued animations.</p>
+  <div class="stage">
+    <div class="box" id="box2">Box</div>
+  </div>
+  <button class="btn-blue" onclick="
+    $('#box2')
+      .animate({width:'160px'}, 1500)
+      .animate({width:'80px'},  1500)
+      .animate({opacity:0.2},   1500)
+      .animate({opacity:1},     1500);
+    $('#log2').text('▶ Queued 4 animations (6s total)...');
+  ">Queue 4 Animations</button>
+
+  <button class="btn-green" onclick="
+    $('#box2').finish();
+    $('#log2').text('✅ finish() — all animations completed instantly');
+  ">finish()</button>
+
+  <div class="log" id="log2">Queue animations, then call finish() to jump to end.</div>
+</div>
+
+<!-- 3. delay() -->
+<div class="section">
+  <h2>3. .delay()</h2>
+  <p>Inserts a time delay (ms) between queued animations.</p>
+  <div class="stage">
+    <div class="box" id="box3">Box</div>
+  </div>
+  <button class="btn-blue" onclick="
+    $('#log3').text('▶ Fading out...');
+    $('#box3')
+      .fadeOut(600, function(){ $('#log3').text('⏳ delay(1500ms) waiting...'); })
+      .delay(1500)
+      .fadeIn(600,  function(){ $('#log3').text('✅ delay elapsed → fadeIn complete'); });
+  ">fadeOut → delay(1500ms) → fadeIn</button>
+
+  <div class="log" id="log3">Press the button to see the 1.5s pause between fades.</div>
+</div>
+
+<!-- 4. queue() and dequeue() -->
+<div class="section">
+  <h2>4. .queue() and .dequeue()</h2>
+  <p><code>queue()</code> returns the array of queued functions. <code>dequeue()</code> executes the next item manually.</p>
+  <div class="stage">
+    <div class="box" id="box4">Box</div>
+  </div>
+  <button class="btn-blue" onclick="
+    $('#box4').queue('fx', []);
+    $('#box4').queue('fx', function(next){ $(this).animate({width:'160px'}, 700); next(); });
+    $('#box4').queue('fx', function(next){ $(this).animate({opacity:0.2},  700); next(); });
+    $('#box4').queue('fx', function(next){ $(this).animate({width:'80px', opacity:1}, 700); next(); });
+    var q = $('#box4').queue('fx');
+    $('#log4').text('✅ Added 3 functions. queue() length = ' + q.length);
+  ">Add 3 to Queue</button>
+
+  <button class="btn-green" onclick="
+    $('#box4').dequeue('fx');
+    setTimeout(function(){
+      var q = $('#box4').queue('fx');
+      $('#log4').text('▶ dequeue() called — remaining in queue: ' + q.length);
+    }, 100);
+  ">dequeue() — run next</button>
+
+  <button class="btn-gray" onclick="
+    var q = $('#box4').queue('fx');
+    $('#log4').text('🔍 queue() inspection — pending items: ' + q.length);
+  ">Inspect queue()</button>
+
+  <div class="log" id="log4">Add items, then manually run each with dequeue().</div>
+</div>
+
+<!-- 5. clearQueue() -->
+<div class="section">
+  <h2>5. .clearQueue()</h2>
+  <p>Removes all pending (not yet started) animations from the queue. The current animation still finishes.</p>
+  <div class="stage">
+    <div class="box" id="box5">Box</div>
+  </div>
+  <button class="btn-blue" onclick="
+    $('#box5')
+      .animate({width:'160px'}, 800)
+      .animate({opacity:0.2},   800)
+      .animate({width:'80px'},  800)
+      .animate({opacity:1},     800);
+    setTimeout(function(){
+      var q = $('#box5').queue('fx');
+      $('#log5').text('▶ Queued 4 animations. Pending: ' + q.length);
+    }, 100);
+  ">Queue 4 Animations</button>
+
+  <button class="btn-red" onclick="
+    $('#box5').clearQueue();
+    $('#log5').text('🗑️ clearQueue() — pending animations removed, current one finishes');
+  ">clearQueue()</button>
+
+  <div class="log" id="log5">Queue animations, then clearQueue() removes pending ones.</div>
+</div>
+
+</body>
+</html>

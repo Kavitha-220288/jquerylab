@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Event Handling</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+body{
+font-family: Arial;
+margin:40px;
+}
+
+button{
+padding:10px;
+margin:5px;
+cursor:pointer;
+}
+
+#box{
+width:200px;
+height:100px;
+background-color:lightgray;
+text-align:center;
+line-height:100px;
+margin-top:10px;
+border:2px solid black;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+// ---------------- MOUSE EVENTS ----------------
+
+// click()
+$("#clickBtn").click(function(){
+alert("Button Clicked");
+});
+
+// dblclick()
+$("#dblBtn").dblclick(function(){
+alert("Button Double Clicked");
+});
+
+// mouseenter()
+$("#box").mouseenter(function(){
+$(this).css("background","yellow");
+});
+
+// mouseleave()
+$("#box").mouseleave(function(){
+$(this).css("background","lightgray");
+});
+
+// hover()
+$("#hoverBox").hover(function(){
+$(this).css("background","lightgreen");
+},
+function(){
+$(this).css("background","lightblue");
+});
+
+// mousedown()
+$("#mouseBtn").mousedown(function(){
+$(this).css("background","red");
+});
+
+// mouseup()
+$("#mouseBtn").mouseup(function(){
+$(this).css("background","green");
+});
+
+
+// ---------------- KEYBOARD EVENTS ----------------
+
+// keypress()
+$("#textInput").keypress(function(){
+$("#keyMsg").text("Key Pressed");
+});
+
+// keydown()
+$("#textInput").keydown(function(){
+$("#keyMsg").text("Key Down Event");
+});
+
+// keyup()
+$("#textInput").keyup(function(){
+$("#keyMsg").text("Key Released");
+});
+
+
+// ---------------- FORM EVENTS ----------------
+
+// focus()
+$("#name").focus(function(){
+$(this).css("background","yellow");
+});
+
+// blur()
+$("#name").blur(function(){
+$(this).css("background","white");
+});
+
+// change()
+$("#course").change(function(){
+alert("You selected: " + $(this).val());
+});
+
+// submit()
+$("#myForm").submit(function(){
+alert("Form Submitted Successfully");
+});
+
+
+// ---------------- GENERAL EVENT METHOD ----------------
+
+// on()
+$("#onBtn").on("click", function(){
+alert("Event attached using ON()");
+});
+
+// off()
+$("#offBtn").click(function(){
+$("#onBtn").off("click");
+alert("Click event removed from ON button");
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h1>jQuery Event Handling</h1>
+
+<h2>Mouse Events</h2>
+
+<button id="clickBtn">Click Event</button>
+<button id="dblBtn">Double Click Event</button>
+
+<div id="box">Mouse Enter / Leave</div>
+
+<div id="hoverBox" style="width:200px;height:100px;background:lightblue;margin-top:10px;text-align:center;line-height:100px;">
+Hover Event
+</div>
+
+<button id="mouseBtn">Mouse Down / Up</button>
+
+<hr>
+
+<h2>Keyboard Events</h2>
+
+<input type="text" id="textInput" placeholder="Type here">
+
+<p id="keyMsg"></p>
+
+<hr>
+
+<h2>Form Events</h2>
+
+<form id="myForm">
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<br><br>
+
+<select id="course">
+<option value="">Select Course</option>
+<option>Java</option>
+<option>Python</option>
+<option>Web Development</option>
+</select>
+
+<br><br>
+
+<button type="submit">Submit</button>
+
+</form>
+
+<hr>
+
+<h2>General Event Methods</h2>
+
+<button id="onBtn">ON Event Button</button>
+<button id="offBtn">OFF Event Button</button>
+
+</body>
+</html>
